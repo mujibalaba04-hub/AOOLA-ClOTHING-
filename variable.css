@@ -1,0 +1,38 @@
+
+:root{
+    --primary-color:black;
+    --secondary-color:white;
+
+    --background-color: #e1d6d6;
+    --paragragph-color: rgb(88, 85, 85);
+
+    /* padding */
+    --padding: 1.2rem 2rem;
+    --gap: 3rem;
+
+    /* width */
+    --width:100%;
+    --max-width: 1100px;
+    --scroll--behaviour:smooth;
+
+    /* border-radius */
+    --border-radius-full: 999rem;
+    --border-radius-half: 0.8rem;
+
+    /*  font-size*/
+    --font-size-h3: 1.4rem;
+    --font-size-large: 7.4rem;
+    --font-size-normal:1.6rem;
+    --fonet-size-paragraph: 1.8rem;
+    --font-size-logo:3rem;
+
+    /* font-weight */
+    --font-weight-bold: 600;
+    --font-weight-normal: 400;
+
+    /* font-family */
+    --font-family: "Poppins";
+    --font-family-mania: "Metal Mania";
+
+
+}

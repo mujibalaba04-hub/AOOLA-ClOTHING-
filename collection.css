@@ -1,0 +1,124 @@
+.collection-feature {
+  display: grid;
+  min-height: 42rem;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 2.4rem;
+  background: #e9e6e1;
+
+}
+
+.collection-feature-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(3rem, 7vw, 7rem);
+}
+
+.collection-feature-copy h2 {
+  margin: 0 0 1.4rem;
+  font-size: clamp(3.2rem, 5vw, 5.6rem);
+  font-weight: 500;
+  letter-spacing: -0.25rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.collection-feature-copy > p:not(.page-eyebrow) {
+  max-width: 38rem;
+  margin-bottom: 2.4rem;
+  color: #6d6965;
+  font-size: 1.4rem;
+  line-height: 1.8;
+}
+
+.collection-feature img {
+  width: 100%;
+  height: 100%;
+  min-height: 32rem;
+  object-fit: cover;
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem;
+  padding-bottom: 9rem;
+}
+
+.collection-card {
+  position: relative;
+  display: flex;
+  min-height: 36rem;
+  align-items: flex-end;
+  overflow: hidden;
+  background: #dedbd6;
+  color: #fff;
+}
+
+.collection-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+.collection-card:hover img {
+  transform: scale(1.04);
+}
+
+.collection-card::after {
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+  content: "";
+}
+
+.collection-card-copy {
+  position: relative;
+  z-index: 1;
+  padding: 2.4rem;
+}
+
+.collection-card-copy h2 {
+  margin-bottom: 0.8rem;
+  font-size: 2.6rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.collection-card-copy p {
+  font-size: 1.2rem;
+}
+
+@media (max-width: 760px) {
+  .collection-feature {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .collection-feature img {
+    max-height: 38rem;
+  }
+
+  .collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-bottom: 6rem;
+  }
+
+  .collection-card {
+    min-height: 28rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .collection-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .collection-card {
+    min-height: 34rem;
+  }
+}

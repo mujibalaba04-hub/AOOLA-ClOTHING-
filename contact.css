@@ -1,0 +1,109 @@
+.contact-layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 8rem;
+  padding: 8rem 0 9rem;
+}
+
+.contact-details h1 {
+  font-size: clamp(4rem, 6vw, 6.8rem);
+  font-weight: 500;
+  letter-spacing: -0.4rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.contact-details > p:not(.page-eyebrow) {
+  max-width: 36rem;
+  margin: 1.8rem 0 3rem;
+  color: #6d6965;
+  font-size: 1.4rem;
+  line-height: 1.8;
+}
+
+.contact-detail {
+  margin-top: 2rem;
+}
+
+.contact-detail span {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: #77716d;
+  font-size: 1.1rem;
+  letter-spacing: 0.15rem;
+  text-transform: uppercase;
+}
+
+.contact-detail a,
+.contact-detail p {
+  font-size: 1.4rem;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1.8rem;
+  padding: 3rem;
+  background: #eeece8;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 0.8rem;
+  font-size: 1.2rem;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 1.2rem;
+  border: 1px solid #d4d0ca;
+  border-radius: 0;
+  background: #f7f6f3;
+  color: #171615;
+  font: inherit;
+  font-size: 1.3rem;
+}
+
+.contact-form textarea {
+  min-height: 15rem;
+  resize: vertical;
+}
+
+.contact-submit {
+  justify-self: start;
+  padding: 1.3rem 2.2rem;
+  border: 1px solid #171615;
+  background: #171615;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.2rem;
+  letter-spacing: 0.08rem;
+  text-transform: uppercase;
+}
+
+.contact-submit:hover {
+  background: transparent;
+  color: #171615;
+}
+
+.form-note {
+  color: #6d6965;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 6rem 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-form {
+    padding: 2rem;
+  }
+}
