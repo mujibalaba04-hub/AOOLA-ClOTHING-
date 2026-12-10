@@ -96,11 +96,17 @@
 @media (max-width: 760px) {
   .collection-feature {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 0;
+  }
+
+  .collection-feature-copy {
+    padding: 3.2rem 2rem;
   }
 
   .collection-feature img {
+    height: 30rem;
     max-height: 38rem;
+    min-height: 0;
   }
 
   .collection-grid {
@@ -114,11 +120,19 @@
 }
 
 @media (max-width: 480px) {
+  .collection-feature-copy {
+    padding: 3rem 1.6rem;
+  }
+
+  .collection-feature img {
+    height: 24rem;
+  }
+
   .collection-grid {
     grid-template-columns: 1fr;
   }
 
   .collection-card {
-    min-height: 34rem;
+    min-height: 26rem;
   }
 }

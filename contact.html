@@ -56,7 +56,7 @@
             </a>
           </div>
 
-          <nav>
+          <nav id="site-navigation">
             <ul>
               <li><a href="index.html" aria-current="page">Home</a></li>
               <li><a href="shop.html">Shop</a></li>
@@ -111,10 +111,23 @@
               </svg>
             </a>
           </div>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-controls="site-navigation"
+            aria-expanded="false"
+            data-menu-toggle
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
         </div>
       </div>
     </header>
 
+    <!-- hero-section -->
     <main class="page-main">
       <section class="page-container contact-layout">
         <div class="contact-details">
@@ -155,6 +168,9 @@
       </section>
     </main>
 
+
+    <!-- footer-section -->
+     
     <footer class="site-footer" id="footer">
       <div class="max-width footer-content">
         <div class="footer-main">
@@ -182,6 +198,7 @@
         </div>
       </div>
     </footer>
-    <script src="./js.js"></script>
+    <script src="./navigation.js"></script>
+    <script src="./cart.js"></script>
   </body>
 </html>
