@@ -436,7 +436,7 @@ main > *:nth-child(3) {
 .main-categories{
 display: grid;
 grid-template-columns: repeat(3, 1fr);
-padding: 5rem;
+padding: 3rem;
 gap:var(--gap)
 }
 
@@ -626,6 +626,10 @@ gap:var(--gap)
     letter-spacing: -0.3rem;
   }
 
+  .main-categories{
+  display: grid;
+  grid-template-columns:  1fr;
+  }
   .footer-main {
     flex-direction: column;
   }
@@ -633,6 +637,7 @@ gap:var(--gap)
   .footer-links {
     gap: 5rem;
   }
+
 }
 
 @media (max-width: 560px) {

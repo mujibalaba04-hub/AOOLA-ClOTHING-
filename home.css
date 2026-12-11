@@ -223,6 +223,39 @@ main {
     min-height: 16rem;
   }
 
+  
+/* animation */
+
+@keyframes slideLeftAnimation {
+  0% { transform: translateX(-100px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+.left{
+  animation-name: slideLeftAnimation;
+  animation-duration: 1.8s;
+  animation-timing-function: ease;
+  animation-iteration-count: 1;
+  animation-direction: normal;
+  animation-fill-mode: both;
+}
+
+
+@keyframes slideRightAnimation {
+  0% { transform: translateX(100px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+.right img {
+  animation-name: slideRightAnimation;
+  animation-duration: 1.8s;
+  animation-timing-function: ease;
+  animation-iteration-count: 1;
+  animation-direction: normal;
+  animation-fill-mode: both;
+}
+
+
 }
 
 @media (max-width: 560px) {
@@ -269,6 +302,39 @@ main {
     height: 4rem;
     font-size: 1.2rem;
   }
+
+  
+/* animation */
+
+@keyframes slideLeftAnimation {
+  0% { transform: translateX(-100px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+.left{
+  animation-name: slideLeftAnimation;
+  animation-duration: 1.8s;
+  animation-timing-function: ease;
+  animation-iteration-count: 1;
+  animation-direction: normal;
+  animation-fill-mode: both;
+}
+
+
+@keyframes slideRightAnimation {
+  0% { transform: translateX(100px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+.right img {
+  animation-name: slideRightAnimation;
+  animation-duration: 1.8s;
+  animation-timing-function: ease;
+  animation-iteration-count: 1;
+  animation-direction: normal;
+  animation-fill-mode: both;
+}
+
 }
 
 @media (max-width: 380px) {
@@ -277,4 +343,37 @@ main {
     padding-right: 1.2rem;
     padding-left: 1.2rem;
   }
+
+  
+/* animation */
+
+@keyframes slideLeftAnimation {
+  0% { transform: translateX(-100px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+.left{
+  animation-name: slideLeftAnimation;
+  animation-duration: 1.8s;
+  animation-timing-function: ease;
+  animation-iteration-count: 1;
+  animation-direction: normal;
+  animation-fill-mode: both;
+}
+
+
+@keyframes slideRightAnimation {
+  0% { transform: translateX(100px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+.right img {
+  animation-name: slideRightAnimation;
+  animation-duration: 1.8s;
+  animation-timing-function: ease;
+  animation-iteration-count: 1;
+  animation-direction: normal;
+  animation-fill-mode: both;
+}
+
 }
