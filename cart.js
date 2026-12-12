@@ -19,6 +19,7 @@ function getProductDetails(card) {
   const titleElement = card.querySelector(".product-summary h3");
   const imageElement = card.querySelector(".product-gallery > img");
   const priceElement = card.querySelector(".current-price");
+  const descriptionElement = card.querySelector(".product-description");
 
   if (!titleElement || !imageElement || !priceElement) {
     throw new Error("A product card is missing its title, image, or price.");
@@ -31,11 +32,22 @@ function getProductDetails(card) {
   }
 
   return {
-    id: `${title.toLowerCase()}|${image}`,
+    id: image,
     title,
     image,
     price: priceElement.textContent.trim(),
+    description: descriptionElement?.textContent.trim() ?? "",
   };
+}
+
+function favoriteMatchesProduct(favorite, product) {
+  if (typeof favorite === "string") {
+    return (
+      favorite === product.id ||
+      favorite.endsWith(`|${product.image}`)
+    );
+  }
+  return favorite && favorite.image === product.image;
 }
 
 function getProductQuantity(product) {
@@ -99,7 +111,7 @@ if (navigationActions) {
     const favoritesLink = createNavigationLink(
       navigationIcons[2],
       "Favorites",
-      "#favorites",
+      "./favorites.html",
     );
     cartCounter = addCountBadge(navigationIcons[1], "nav-cart", "Cart items");
     favoritesCounter = addCountBadge(
@@ -141,7 +153,9 @@ function updateFavoriteButtons() {
       }
 
       const product = getProductDetails(card);
-      const isFavorite = favorites.includes(product.id);
+      const isFavorite = favorites.some((favorite) =>
+        favoriteMatchesProduct(favorite, product),
+      );
       button.setAttribute("aria-pressed", String(isFavorite));
       button.setAttribute(
         "aria-label",
@@ -152,24 +166,87 @@ function updateFavoriteButtons() {
     });
 }
 
-function formatCurrency(cents) {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-  }).format(cents / 100);
+function renderFavoritesPage() {
+  const favoriteItemsElement = document.querySelector("[data-favorite-items]");
+  const emptyMessage = document.querySelector("[data-favorites-empty]");
+  if (!favoriteItemsElement || !emptyMessage) {
+    return;
+  }
+
+  const favorites = readStoredItems(FAVORITES_STORAGE_KEY);
+  favoriteItemsElement.replaceChildren();
+  emptyMessage.hidden = favorites.length > 0;
+
+  favorites.forEach((favorite, index) => {
+    let product;
+    if (typeof favorite === "string") {
+      const separatorIndex = favorite.indexOf("|");
+      product = {
+        id: favorite,
+        title:
+          separatorIndex === -1
+            ? "Saved favorite"
+            : favorite.slice(0, separatorIndex),
+        image:
+          separatorIndex === -1 ? "" : favorite.slice(separatorIndex + 1),
+        price: "",
+        description: "",
+      };
+    } else if (
+      favorite &&
+      typeof favorite.title === "string" &&
+      typeof favorite.image === "string"
+    ) {
+      product = favorite;
+    } else {
+      throw new TypeError("The favorites list contains an invalid product.");
+    }
+
+    const item = document.createElement("article");
+    item.className = "favorite-item";
+
+    if (product.image) {
+      const image = document.createElement("img");
+      image.src = product.image;
+      image.alt = product.title;
+      image.loading = "lazy";
+      item.append(image);
+    }
+
+    const details = document.createElement("div");
+    details.className = "favorite-item-details";
+
+    const title = document.createElement("h2");
+    title.textContent = product.title;
+    details.append(title);
+
+    if (product.description) {
+      const description = document.createElement("p");
+      description.textContent = product.description;
+      details.append(description);
+    }
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.className = "favorite-remove-button";
+    removeButton.dataset.removeFavorite = String(index);
+    removeButton.setAttribute("aria-label", `Remove ${product.title} from favorites`);
+    removeButton.textContent = "Remove";
+
+    item.append(details, removeButton);
+    favoriteItemsElement.append(item);
+  });
 }
 
 function renderCartPage() {
   const cartItemsElement = document.querySelector("[data-cart-items]");
   const emptyMessage = document.querySelector("[data-cart-empty]");
   const summary = document.querySelector("[data-cart-summary]");
-  const totalElement = document.querySelector("[data-cart-total]");
   const checkoutLink = document.querySelector("[data-checkout-link]");
   if (
     !cartItemsElement ||
     !emptyMessage ||
     !summary ||
-    !totalElement ||
     !checkoutLink
   ) {
     return;
@@ -181,23 +258,16 @@ function renderCartPage() {
   summary.hidden = cartItems.length === 0;
   checkoutLink.hidden = cartItems.length === 0;
 
-  let totalCents = 0;
   cartItems.forEach((product, index) => {
     if (
       !product ||
       typeof product.title !== "string" ||
-      typeof product.image !== "string" ||
-      typeof product.price !== "string"
+      typeof product.image !== "string"
     ) {
       throw new TypeError("The cart contains an invalid product.");
     }
 
-    const price = Number(product.price.replace(/[^0-9.]/g, ""));
-    if (!Number.isFinite(price)) {
-      throw new TypeError(`Invalid price for "${product.title}".`);
-    }
     const quantity = getProductQuantity(product);
-    totalCents += Math.round(price * 100) * quantity;
 
     const item = document.createElement("article");
     item.className = "cart-item";
@@ -212,10 +282,6 @@ function renderCartPage() {
 
     const title = document.createElement("h2");
     title.textContent = product.title;
-
-    const priceElement = document.createElement("p");
-    priceElement.className = "cart-item-price";
-    priceElement.textContent = product.price;
 
     const actions = document.createElement("div");
     actions.className = "cart-item-actions";
@@ -253,68 +319,39 @@ function renderCartPage() {
 
     quantityControls.append(decreaseButton, quantityValue, increaseButton);
     actions.append(quantityControls, removeButton);
-    details.append(title, priceElement);
+    details.append(title);
     item.append(image, details, actions);
     cartItemsElement.append(item);
   });
-
-  totalElement.textContent = formatCurrency(totalCents);
 }
 
 function renderCheckoutPage() {
   const itemsElement = document.querySelector("[data-checkout-items]");
   const emptyMessage = document.querySelector("[data-checkout-empty]");
-  const summary = document.querySelector("[data-checkout-summary]");
-  const subtotalElement = document.querySelector("[data-checkout-subtotal]");
-  const totalElement = document.querySelector("[data-checkout-total]");
-  if (
-    !itemsElement ||
-    !emptyMessage ||
-    !summary ||
-    !subtotalElement ||
-    !totalElement
-  ) {
+  if (!itemsElement || !emptyMessage) {
     return;
   }
 
   const cartItems = readStoredItems(CART_STORAGE_KEY);
   itemsElement.replaceChildren();
   emptyMessage.hidden = cartItems.length > 0;
-  summary.hidden = cartItems.length === 0;
 
-  let totalCents = 0;
   cartItems.forEach((product) => {
     if (
       !product ||
-      typeof product.title !== "string" ||
-      typeof product.price !== "string"
+      typeof product.title !== "string"
     ) {
       throw new TypeError("The cart contains an invalid product.");
     }
 
-    const price = Number(product.price.replace(/[^0-9.]/g, ""));
-    if (!Number.isFinite(price)) {
-      throw new TypeError(`Invalid price for "${product.title}".`);
-    }
     const quantity = getProductQuantity(product);
-    const lineTotal = Math.round(price * 100) * quantity;
-    totalCents += lineTotal;
 
     const row = document.createElement("li");
     row.className = "checkout-item";
 
-    const productDetails = document.createElement("span");
-    productDetails.textContent = `${product.title} × ${quantity}`;
-
-    const productTotal = document.createElement("strong");
-    productTotal.textContent = formatCurrency(lineTotal);
-
-    row.append(productDetails, productTotal);
+    row.textContent = `${product.title} × ${quantity}`;
     itemsElement.append(row);
   });
-
-  subtotalElement.textContent = formatCurrency(totalCents);
-  totalElement.textContent = formatCurrency(totalCents);
 }
 
 document.addEventListener("click", (event) => {
@@ -342,6 +379,22 @@ document.addEventListener("click", (event) => {
     updateNavigationCounts();
     renderCartPage();
     renderCheckoutPage();
+    return;
+  }
+
+  const removeFavoriteButton = target.closest("[data-remove-favorite]");
+  if (removeFavoriteButton) {
+    const index = Number(removeFavoriteButton.dataset.removeFavorite);
+    const favorites = readStoredItems(FAVORITES_STORAGE_KEY);
+    if (!Number.isInteger(index) || index < 0 || index >= favorites.length) {
+      throw new RangeError("The favorite selected for removal does not exist.");
+    }
+
+    favorites.splice(index, 1);
+    localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favorites));
+    updateFavoriteButtons();
+    updateNavigationCounts();
+    renderFavoritesPage();
     return;
   }
 
@@ -412,9 +465,11 @@ document.addEventListener("click", (event) => {
 
   const product = getProductDetails(card);
   const favorites = readStoredItems(FAVORITES_STORAGE_KEY);
-  const favoriteIndex = favorites.indexOf(product.id);
+  const favoriteIndex = favorites.findIndex((favorite) =>
+    favoriteMatchesProduct(favorite, product),
+  );
   if (favoriteIndex === -1) {
-    favorites.push(product.id);
+    favorites.push(product);
   } else {
     favorites.splice(favoriteIndex, 1);
   }
@@ -422,6 +477,7 @@ document.addEventListener("click", (event) => {
   localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favorites));
   updateFavoriteButtons();
   updateNavigationCounts();
+  renderFavoritesPage();
 });
 
 window.addEventListener("storage", (event) => {
@@ -434,6 +490,7 @@ window.addEventListener("storage", (event) => {
     updateNavigationCounts();
     renderCartPage();
     renderCheckoutPage();
+    renderFavoritesPage();
   }
 });
 
@@ -441,3 +498,4 @@ updateFavoriteButtons();
 updateNavigationCounts();
 renderCartPage();
 renderCheckoutPage();
+renderFavoritesPage();

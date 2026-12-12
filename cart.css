@@ -68,13 +68,6 @@
   overflow-wrap: anywhere;
 }
 
-.cart-item-price {
-  margin-top: 0.8rem;
-  color: #171615;
-  font-size: 1.5rem;
-  font-weight: 600;
-}
-
 .cart-item-actions {
   display: flex;
   align-items: center;
@@ -138,16 +131,6 @@
   margin-top: 2.4rem;
   padding: 2rem 0;
   border-top: 1px solid #dedbd6;
-}
-
-.cart-summary-total {
-  display: grid;
-  gap: 0.4rem;
-  font-size: 1.3rem;
-}
-
-.cart-summary-total strong {
-  font-size: 2rem;
 }
 
 .cart-checkout-link[hidden] {

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="View and manage your AOOLA favorite pieces."
+    />
+    <title>Your Favorites | AOOLA</title>
+    <link rel="stylesheet" href="./global.css" />
+    <link rel="stylesheet" href="./variable.css" />
+    <link rel="stylesheet" href="./favorites.css" />
+  </head>
+  <body class="page-body">
+    <header class="center-content">
+      <div class="max-width">
+        <div class="navigation">
+          <div class="logo">
+            <a href="index.html" class="logo-brand">
+              <span class="brand-name">AOOLA</span>
+            </a>
+          </div>
+          <nav id="site-navigation">
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="shop.html">Shop</a></li>
+              <li><a href="collection.html">Collection</a></li>
+              <li><a href="favorites.html" aria-current="page">Favorites</a></li>
+            </ul>
+          </nav>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-controls="site-navigation"
+            aria-expanded="false"
+            data-menu-toggle
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="favorites-page">
+      <section class="favorites-content" aria-labelledby="favorites-title">
+        <p class="page-eyebrow">Saved for later</p>
+        <h1 id="favorites-title">Your favorites</h1>
+        <p class="favorites-intro">
+          The pieces you love, all in one place.
+        </p>
+        <p class="favorites-empty" data-favorites-empty hidden>
+          You haven't added any favorites yet.
+          <a href="shop.html">Explore the shop</a>
+        </p>
+        <div class="favorite-items" data-favorite-items></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="max-width footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-name">AOOLA</a>
+          <p>Timeless pieces. Modern fits. Made for everyday.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./navigation.js"></script>
+    <script src="./cart.js"></script>
+  </body>
+</html>

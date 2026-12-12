@@ -76,8 +76,7 @@
   list-style: none;
 }
 
-.checkout-item,
-.checkout-totals > div {
+.checkout-item {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -88,36 +87,6 @@
 .checkout-item span {
   min-width: 0;
   overflow-wrap: anywhere;
-}
-
-.checkout-item strong {
-  white-space: nowrap;
-}
-
-.checkout-totals {
-  display: grid;
-  gap: 1.4rem;
-  margin-top: 2rem;
-  padding-top: 1.6rem;
-  border-top: 1px solid #dedbd6;
-}
-
-.checkout-totals .checkout-total {
-  font-size: 1.6rem;
-  font-weight: 600;
-}
-
-.checkout-pay-button {
-  width: 100%;
-  min-height: 4.4rem;
-  border: 0;
-  border-radius: 999px;
-  background: #aaa5a0;
-  color: #fff;
-  cursor: not-allowed;
-  font: inherit;
-  font-size: 1.3rem;
-  font-weight: 600;
 }
 
 @media (max-width: 760px) {
